@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027.01.01 · 逻辑训练首日复盘</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f6ef;color:#173832;font:16px/1.8 "Microsoft YaHei",sans-serif}main,header,footer{width:min(1120px,91%);margin:auto}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:18px}header{padding:22px 0;border-bottom:1px solid #bcc8be}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}nav a{text-decoration:none;font-size:14px}button,summary{cursor:pointer}button{font:inherit;color:inherit;background:none;border:1px solid #879d90;border-radius:7px;padding:5px 14px;font-size:14px}button:hover,button[aria-pressed=true]{background:#daf688;color:#173832;border-color:#a0bd61}h1,h2,h3,p{margin:0}h1,h2{font-family:"Songti SC","SimSun",serif;line-height:1.35}h1{font-size:clamp(36px,4.3vw,58px);letter-spacing:-.04em;margin:18px 0}h2{font-size:clamp(25px,3vw,34px);margin:7px 0 24px}h3{font-size:18px;margin-bottom:8px}small,.label,code,time{font-family:Consolas,"Microsoft YaHei",monospace;font-size:13px}.label{letter-spacing:2px;font-weight:bold;color:#996132}.hero,.pair,.casegrid{display:grid;grid-template-columns:1.05fr 1fr;gap:5%;align-items:center}.hero{padding:48px 0}.hero p{color:#46615b;max-width:32em}.board{background:#123f37;color:white;padding:25px 28px;border-radius:18px;box-shadow:0 6px 0 #d6dacb}.board .label,.board strong{color:#dbf88b}.board p{color:#ebf4ea;font-size:14px}.board table{margin:14px 0;width:100%;text-align:center;border-collapse:collapse;font-size:14px}.board td,.board th{padding:6px 1px;border-bottom:1px solid #396059}.board th{color:#b3d3c7;font-weight:400}.board tr.pick{background:#dbf88b;color:#123f37;font-weight:bold}.board button{margin:8px 3px 0 0;color:white}.board button[aria-pressed=true],.board button:hover{color:#173832}.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #bcc8be;padding:20px 0}.stats div{padding-left:20px;border-left:1px solid #d1d8cb}.stats div:first-child{padding:0;border:none}.stats b{font: bold 32px/1.2 Georgia;display:block}.stats span{font-size:14px;color:#516b63}section{padding:38px 0;border-bottom:1px solid #cbd4c9}.casegrid{grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}article{padding:22px;background:#fffef9;border:1px solid #d9dfd4;border-radius:12px}article time{color:#956030}article p,details p{font-size:15px;color:#3e5952}article b{display:block;margin-top:12px;font-size:15px}.line{display:grid;grid-template-columns:22% 1fr 88px;gap:12px;align-items:center;border-top:1px solid #d6ddd5;padding:16px 0}.line span{font-size:15px;color:#46615b}.line em{font-style:normal;text-align:center;background:#e1eddf;font-size:13px;border-radius:15px}.line em.wait{background:#fae7cc;color:#804715}.pair{align-items:start;gap:24px}.quiz{background:#e8eddd;padding:24px;border-radius:14px}.quiz button{margin-right:5px;margin-top:12px}.quiz p{margin-top:10px}.quiz output{display:block;font-size:15px;margin-top:12px}details{padding:13px 0;border-top:1px solid #cbd4c9}summary{font-weight:bold}details p{padding:8px 0}code{color:#116450;font-size:15px}.git{display:grid;grid-template-columns:55px 70px auto;gap:8px;align-items:baseline;font-size:14px;margin:8px 0}.muted,footer{font-size:13px;color:#58716a}footer{padding:25px 0 40px;flex-wrap:wrap}.tag{background:#173832;color:#e3fb96;padding:4px 8px;border-radius:4px;margin-right:6px}
+@media(max-width:800px){nav a{display:none}.hero,.pair,.casegrid{grid-template-columns:1fr;gap:20px}.hero,section{padding:26px 0}.board{padding:18px}.stats{grid-template-columns:1fr 1fr;row-gap:18px}.stats div:nth-child(3){padding:0;border:none}.line{grid-template-columns:1fr 90px}.line span{grid-row:2;grid-column:1/-1}.stats b{font-size:28px}header{font-size:14px}.board .row{flex-wrap:wrap;gap:6px}article{padding:18px}}
+@media print{body{background:white;font-size:13px}nav,button,footer a{display:none}.hero,section{padding:15px 0}h1{font-size:32px}h2{font-size:22px}article,.line,.board,.quiz{break-inside:avoid}*{print-color-adjust:exact}details>p{display:block!important}}
+</style>
+<header id="top"><b><span class="tag">01</span> 个人理论体系 · 学习日志</b><nav><a href="#cases">案例</a><a href="#log">训练</a><a href="#next">明日计划</a><button onclick="window.print()">打印复盘</button></nav></header>
+<main>
+<div class="hero">
+<div><div class="label">2027 / 01 / 01　星期五 · 北京时间</div>
+<h1>从工作对话里<br>学会拆解一条规则</h1>
+<p>今天最明显的进步，出现在合同练习里。你先找出乙方违约的情况，再把它整体取反，最后推导出甲方何时必须付款。这个方法也能用来检查你反复做错的“只有……才……”。</p>
+</div>
+<div class="board">
+<div class="row"><span class="label">交互复习 · 01</span><strong id="formula">签到 → 报名</strong></div>
+<p id="rule">只有报名，才能签到。</p>
+<div id="buttons"><button aria-pressed="true">只有…才…</button><button aria-pressed="false">只要…就…</button><button aria-pressed="false">当且仅当</button></div>
+<table><thead><tr><th>已报名 P</th><th>可签到 Q</th><th>是否符合规则</th></tr></thead>
+<tbody><tr><td>是</td><td>是</td><td>符合</td></tr><tr><td>是</td><td>否</td><td>符合</td></tr><tr class="pick"><td>否</td><td>是</td><td>违反</td></tr><tr><td>否</td><td>否</td><td>符合</td></tr></tbody></table>
+<p aria-live="polite" id="why">只排除“没报名却能签到”。已报名的人还可能因为未付款而无法签到。</p></div></div>
+<div class="stats"><div><b>4</b><span>工作案例</span></div><div><b>6 / 7</b><span>自然语言形式化答对</span></div><div><b>12 / 12</b><span>独立填写真值表正确格数</span></div><div><b>3</b><span>已推送的 Git 提交</span></div></div>
+<section id="cases"><div class="label">01　下午 · 非形式逻辑</div><h2>四次对话，四个容易混淆的问题</h2>
+<div class="casegrid">
+<article><time>01　活动报名录音 · 15:27–18:26</time><h3>不能签到，就不能入场吗？</h3><p>报名系统可以拒绝签到，现场人员仍可能让已付款的人入场。双方分别讨论了软件限制和现场执行。</p><b>值得追问：已付款但未报名的人到场后，谁来处理？</b></article>
+<article><time>02　12月29日例会 · 03:35</time><h3>整理录屏，能证明这样最快吗？</h3><p>让 AI 整理任务可能减少遗漏。要支持“最快”，还需要与先执行明确任务、同步整理疑问等做法比较。</p><b>自我审查：我的理由支持准确性，还是时效性？</b></article>
+<article><time>03　12月22日逐字稿 · 01:45–01:49</time><h3>先说“不是”，后来为何又认可？</h3><p>对方先否定了权限问题，随后要求限制派单对象。按字面看有冲突。后文又区分了权限内派单与越权申请。那句“不是”否定的具体内容仍需确认。</p><b>判断矛盾前，先把双方肯定和否定的命题分别写出。</b></article>
+<article><time>04　资源库审核聊天 · 18:28</time><h3>三百多人没付费，能归因于审核吗？</h3><p>审核误判是候选原因。先查有多少人进入发布页、提交过内容、被审核拦截，再判断这个解释能覆盖多少人。</p><b>决策时还要分开问：谁有权决定？谁了解并承担风险？</b></article>
+</div>
+<details><summary>从开发职责延伸到友情、义务与给员工发钱</summary><p>你提出，即使自己认为没有告知义务，也愿意出于友情告知。这个例子帮助区分了义务和动机。令 P 表示“给钱”，O 表示“应当”。<code>¬O(P)</code> 表示没有义务给，<code>O(¬P)</code> 表示应当不给。即使违反规范，也不能据此认定一个人同时主张 P 和 ¬P。</p></details>
+</section>
+<section id="log"><div class="label">02　晚上 · 命题逻辑</div><h2>哪些能独立做，哪些还要复测？</h2>
+<div class="line"><b>条件推理</b><span>四种推理判对 4/4。两次遇到“只有……才……”都多加了反方向的条件，分别出现在会议录屏和报名签到题中。</span><em class="wait">待复测</em></div>
+<div class="line"><b>自然语言形式化</b><span>七题答对六题。能表达“已报名但未付款”和“两项条件没有同时满足”。错误集中在必要条件的方向。</span><em>已练习</em></div>
+<div class="line"><b>嵌套蕴涵</b><span>部门奖励题漏掉了前件为假的情况。换到开发合同后，独立列全了违约条件，六题语义判断正确，第四题还差化简。</span><em>已纠正</em></div>
+<div class="line"><b>真值表与异或</b><span>异常记录题 12 格全对。起初认为结果与 <code>P != Q</code> 不等价；对照最后两列后，两列都是 F、T、T、F。还需换题独立证明。</span><em class="wait">待复测</em></div>
+<div class="line"><b>公式性质</b><span>能区分“查不到记录”和“条件无法满足”。把两个判断抽象成独立变量会丢失约束，例如同一实数无法同时大于 30 且小于 20。</span><em>已练习</em></div>
+<div class="line"><b>形式证明与量词</b><span>接触过开放公式、存在量词和德摩根律。尚未系统练习证明、全称量词和量词否定。复杂化简已主动延期。</span><em class="wait">待学习</em></div>
+<details><summary>复看关键推导 · 为什么合同题比纯符号题更容易？</summary><p>P 表示客户交齐文档，Q 表示开发者按时交付，R 表示客户付尾款。约定“乙方没违约，甲方就要付尾款”。</p>
+<p>① 乙方违约　<code>P ∧ ¬Q</code><br>② 乙方没违约　<code>¬P ∨ Q</code><br>③ 甲方违反承诺　<code>(¬P ∨ Q) ∧ ¬R</code><br>④ 甲方没有违反承诺　<code>(P ∧ ¬Q) ∨ R</code></p><p>先把内层规则当成一个整体，再判断外层。题目约定只考察这一项要求。下次遇到嵌套表达式，可以先用一句话说出反例。</p></details>
+</section>
+<section class="pair"><div><div class="label">03　个人理论体系</div><h2>手稿、导图与版本记录</h2><p>从八个学科出发，拟构建实质性讨论、前提选择、目的层级、理性与直觉、沟通价值判断五个局部理论。今天的案例为“前提选择”提供了第一批材料。</p>
+<p style="margin:12px 0">写作时可以把每条前提标为「对方明说」「我暂时推测」「已追问确认」，避免把自己的重构当成原话。</p>
+<details open><summary>已同步至公开 GitHub 仓库</summary>
+<div class="git"><time>19:28</time><a href="https://github.com/buyinet/personal-theory-system/commit/675413e">675413e</a>提交 Markdown 手稿</div>
+<div class="git"><time>19:30</time><a href="https://github.com/buyinet/personal-theory-system/commit/2194cbe">2194cbe</a>添加体系导图</div>
+<div class="git"><time>22:25</time><a href="https://github.com/buyinet/personal-theory-system/commit/66e2873">66e2873</a>补充后两天的训练计划</div>
+<p class="muted">仓库从私有改为公开。本页统计截至复盘生成时的三次提交。PDF 和录音未上传。</p></details></div>
+<div class="quiz"><div class="label">一分钟复测</div><h2>“只有”排除了哪种情况？</h2><p>只有通过实名认证，用户才能发布资源。P 表示已实名，Q 表示能发布。</p>
+<div id="answers"><button>P → Q</button><button>Q → P</button><button>P ↔ Q</button></div>
+<output aria-live="polite" id="feedback">选一个表达式，查看能检验它的具体例子。</output>
+<details style="margin-top:20px"><summary>下一步 · 独立证明等价</summary><p>用四行真值表比较 <code>Q → P</code> 和 <code>¬Q ∨ P</code>。按 P、Q 为 TT、TF、FT、FF 的顺序分别计算，检查两列是否逐行相同。</p><details><summary>核对答案</summary><p>两列都是 T、T、F、T。四种赋值已穷尽，两式逻辑等价。</p></details></details></div>
+</section>
+<section id="next"><div class="label">04　下一步 · 计划，尚未完成</div><h2>1月2日，先检验今天学过的内容</h2>
+<div class="casegrid"><article><time>09:00–12:00　复测与形式逻辑</time><p>先用新例子复测必要条件和等价证明，再学习推理有效性、可靠性、形式证明与量词。每个符号配一个实际场景。</p></article>
+<article><time>14:00–17:00 · 19:00–22:00　非形式逻辑</time><p>下午从逐字稿提取主张，标出隐含前提及举证责任。晚上比较归纳、溯因、类比和实践推理，练习判断谬误。</p></article></div>
+<p style="margin-top:16px"><b>1月3日</b>　回到复杂化简、反例和可废止推理，用没练过的对话做综合测试，整理第一版个人逻辑审查方法。</p></section>
+</main><footer><span>依据当日对话、练习作答与 Git 记录整理。题目统计仅代表各次练习。</span><a href="#top">返回顶部 ↑</a></footer>
+<script>
+const rules=[
+['签到 → 报名','只有报名，才能签到。','只排除“没报名却能签到”。已报名的人还可能因为未付款而无法签到。',(p,q)=>!q||p],
+['报名 → 签到','只要报名，就能签到。','只排除“报了名却不能签到”。这条规则允许未报名的嘉宾签到。',(p,q)=>!p||q],
+['报名 ↔ 签到','能签到，当且仅当已报名。','两个方向都要成立。报名状态与签到资格只要不一致，就违反规则。',(p,q)=>p===q]];
+const on=(id,fn)=>{const bs=document.querySelectorAll('#'+id+' button');bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(v=>v.setAttribute('aria-pressed',v===b));fn(i)})};
+on('buttons',i=>{const r=rules[i];['formula','rule','why'].forEach((id,k)=>document.getElementById(id).textContent=r[k]);document.querySelectorAll('tbody tr').forEach((tr,j)=>{const ok=r[3](j<2,j%2===0);tr.classList.toggle('pick',!ok);tr.cells[2].textContent=ok?'符合':'违反'})});
+on('answers',i=>document.getElementById('feedback').textContent=['方向反了。已实名但被禁言的人不能发布，仍符合原规则。','正确。能发布的人必须已实名。唯一违规的情况是未实名却能发布。','多加了一个条件。原话没有保证每个已实名的人都能发布。'][i]);
+</script></html>
