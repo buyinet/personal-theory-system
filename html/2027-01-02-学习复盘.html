@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027.01.02 · 从条件判断到链式推理</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f6ef;color:#173832;font:16px/1.8 "Microsoft YaHei",sans-serif}main,header,footer{width:min(1120px,91%);margin:auto}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:18px}header{padding:22px 0;border-bottom:1px solid #bcc8be}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}nav a{text-decoration:none;font-size:14px}button,summary{cursor:pointer}button{font:inherit;color:inherit;background:none;border:1px solid #879d90;border-radius:7px;padding:5px 14px;font-size:14px}button:hover,button[aria-pressed=true]{background:#daf688;color:#173832;border-color:#a0bd61}h1,h2,h3,p{margin:0}h1,h2{font-family:"Songti SC","SimSun",serif;line-height:1.35}h1{font-size:clamp(36px,4.3vw,58px);letter-spacing:-.04em;margin:18px 0}h2{font-size:clamp(25px,3vw,34px);margin:7px 0 24px}h3{font-size:18px;margin-bottom:8px}small,.label,code,time{font-family:Consolas,"Microsoft YaHei",monospace;font-size:13px}.label{letter-spacing:2px;font-weight:bold;color:#996132}.hero,.pair,.casegrid{display:grid;grid-template-columns:1.05fr 1fr;gap:5%;align-items:center}.hero{padding:48px 0}.hero p{color:#46615b;max-width:32em}.board{background:#123f37;color:white;padding:25px 28px;border-radius:18px;box-shadow:0 6px 0 #d6dacb}.board .label,.board strong{color:#dbf88b}.board p{color:#ebf4ea;font-size:14px}.board table{margin:14px 0;width:100%;text-align:center;border-collapse:collapse;font-size:14px}.board td,.board th{padding:6px 1px;border-bottom:1px solid #396059}.board th{color:#b3d3c7;font-weight:400}.board tr.pick{background:#dbf88b;color:#123f37;font-weight:bold}.board button{margin:8px 3px 0 0;color:white}.board button[aria-pressed=true],.board button:hover{color:#173832}.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #bcc8be;padding:20px 0}.stats div{padding-left:20px;border-left:1px solid #d1d8cb}.stats div:first-child{padding:0;border:none}.stats b{font: bold 32px/1.2 Georgia;display:block}.stats span{font-size:14px;color:#516b63}section{padding:38px 0;border-bottom:1px solid #cbd4c9}.casegrid{grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}article{padding:22px;background:#fffef9;border:1px solid #d9dfd4;border-radius:12px}article time{color:#956030}article p,details p{font-size:15px;color:#3e5952}article b{display:block;margin-top:12px;font-size:15px}.line{display:grid;grid-template-columns:22% 1fr 88px;gap:12px;align-items:center;border-top:1px solid #d6ddd5;padding:16px 0}.line span{font-size:15px;color:#46615b}.line em{font-style:normal;text-align:center;background:#e1eddf;font-size:13px;border-radius:15px}.line em.wait{background:#fae7cc;color:#804715}.pair{align-items:start;gap:24px}.quiz{background:#e8eddd;padding:24px;border-radius:14px}.quiz button{margin-right:5px;margin-top:12px}.quiz p{margin-top:10px}.quiz output{display:block;font-size:15px;margin-top:12px}details{padding:13px 0;border-top:1px solid #cbd4c9}summary{font-weight:bold}details p{padding:8px 0}code{color:#116450;font-size:15px}.git{display:grid;grid-template-columns:55px 70px auto;gap:8px;align-items:baseline;font-size:14px;margin:8px 0}.muted,footer{font-size:13px;color:#58716a}footer{padding:25px 0 40px;flex-wrap:wrap}.tag{background:#173832;color:#e3fb96;padding:4px 8px;border-radius:4px;margin-right:6px}
+@media(max-width:800px){nav a{display:none}.hero,.pair,.casegrid{grid-template-columns:1fr;gap:20px}.hero,section{padding:26px 0}.board{padding:18px}.stats{grid-template-columns:1fr 1fr;row-gap:18px}.stats div:nth-child(3){padding:0;border:none}.line{grid-template-columns:1fr 90px}.line span{grid-row:2;grid-column:1/-1}.stats b{font-size:28px}header{font-size:14px}.board .row{flex-wrap:wrap;gap:6px}article{padding:18px}}
+@media print{body{background:white;font-size:13px}nav,button,footer a{display:none}.hero,section{padding:15px 0}h1{font-size:32px}h2{font-size:22px}article,.line,.board,.quiz{break-inside:avoid}*{print-color-adjust:exact}details>p{display:block!important}}
+.board .switch{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}.switch button{margin:0}.board table{table-layout:fixed}.board td{font-size:16px}.board .hold{color:#dbf88b;font-weight:bold}.board #why{min-height:3.6em}.stats+small{display:block;margin-top:10px}.line b{line-height:1.55}blockquote{border-left:3px solid #996132;margin:14px 0;padding:5px 16px;color:#714724;font-size:18px}button:focus-visible{outline:3px solid #de9a53}footer a{display:inline-block} @media(max-width:480px){header{gap:4px}header button{padding:4px 8px}.switch button{padding:6px 2px}.stats span{font-size:13px}}@media print{.switch{display:none!important}h2,h3{break-after:avoid}section{break-inside:auto}}
+</style>
+<header id="top"><b><span class="tag">02</span> 个人理论体系 · 学习日志</b><nav><a href="#log">答题记录</a><a href="#cases">案例</a><a href="#next">明日计划</a><button onclick="window.print()">打印复盘</button></nav></header>
+<main>
+<div class="hero">
+<div><div class="label">2027 / 01 / 02　星期六 · 北京时间</div>
+<h1>知道一件事，<br>还能确定什么？</h1>
+<p>今天你能从项目延期推出“至少有一个条件没满足”，也能指出“需求稳定”并不保证需求合理。到了两步推理，你又把箭头倒了过来。明天先练一件事：每走一步，写清依据。</p></div>
+<div class="board">
+<div class="row"><span class="label">交互复习 · 链式推理</span><strong>P → Q，Q → R</strong></div>
+<p>选一条已知信息，观察另外两项能否确定。</p>
+<div class="switch"><button>是苹果</button><button>是水果</button><button>是食物</button><button>不是苹果</button><button>不是水果</button><button>不是食物</button></div>
+<div aria-live="polite"><table><thead><tr><th>P · 苹果</th><th>Q · 水果</th><th>R · 食物</th></tr></thead><tbody><tr><td>是</td><td>是</td><td>是</td></tr></tbody></table>
+<p id="why">苹果一定是水果，水果一定是食物，所以苹果一定是食物。</p></div></div></div>
+<div class="stats"><div><b>5 / 5</b><span>命题识别 · 隔夜复测</span></div><div><b>1 / 4</b><span>条件方向 · 首次复测</span></div><div><b>6 / 6</b><span>去掉术语后的真假判断</span></div><div><b>4 / 4</b><span>复合前件的否定</span></div></div>
+<small class="muted">各项来自不同练习，分数只记录当次表现。题型与难度不同，不合并计算掌握率。</small>
+<section id="log"><div class="label">01　训练记录</div><h2>从自然语言到符号，哪一步最容易错？</h2>
+<div class="line"><b>必要与充分</b><span>管理员授权题中，“只有 P 才 Q”被写成了 P → Q。改问“没授权却能删除算不算违规”，四种情况都答对了。把违规情况写成 ¬P ∧ Q，再取反得到 Q → P。</span><em class="wait">换题复测</em></div>
+<div class="line"><b>局部与整体</b><span>删除权限题 3/5，景区题前七问 5/7。经理这条路径需要审批，但管理员还有另一条路。判断必要性时，先说清相对于哪一个结果。</span><em class="wait">仍需巩固</em></div>
+<div class="line"><b>代码转符号</b><span>休息后，登录代码题 4/4。已知 R = P || Q，能从 P 推出 R，也能指出只知道 R 时无法确认 P。下一步是脱离代码独立翻译。</span><em>当次通过</em></div>
+<div class="line"><b>单步推理</b><span>能用否定后件式反推前件为假。还要区分“Q 或非 Q”与“前提不能确定 Q”：排中律永远为真，不能用来证明信息不足。</span><em>已讲解</em></div>
+<div class="line"><b>两步推理</b><span>实名认证 → 能发布 → 有发布权限。最后一轮把三个方向判反。已知不能发布时，应推出未通过实名，但权限状态仍无法确定。</span><em class="wait">明日首题</em></div>
+<details><summary>怎样证明“无法确定”？试着构造两个都符合规则的情况</summary><p>固定 P → Q 和 Q → R，并已知 Q 为假。赋值 (P,Q,R) = (假,假,真) 和 (假,假,假) 都符合前提。R 在两种情况中取值不同，因此既推不出 R，也推不出 ¬R。P 在这里必须为假，否则会违反第一条规则。</p></details>
+</section>
+<section id="cases"><div class="label">02　今天的关键案例</div><h2>项目延期，能把责任推给谁？</h2>
+<blockquote>“需求稳定不代表需求具有合理性。”</blockquote>
+<p>把工作能力强、需求稳定、时间充足分别记为 P、Q、R。S 表示实际按时交付。先假定这三个条件共同保证交付，看看能推到哪里。</p>
+<div class="casegrid" style="margin:18px 0">
+<article><time>01　独立完成</time><h3>从延期能推出什么？</h3><p>已知 (P ∧ Q ∧ R) → S 和 ¬S，先否定整个前件，再用德摩根律展开。</p><b><code>¬P ∨ ¬Q ∨ ¬R</code></b><p>至少一项不成立，可能有多项不成立。仅凭延期无法定位是哪一项。</p></article>
+<article><time>02　讲解后完成</time><h3>再确认需求稳定、时间充足呢？</h3><p>把 Q 和 R 都代入真，¬Q 和 ¬R 就都为假，只剩 ¬P。你想到用循环穷举，也可以检查全部 16 种赋值。</p><b>形式上能推出 ¬P，现实中还要核实第一条规则。</b></article>
+<article><time>03　审查依据</time><h3>“只能是能力或态度问题”</h3><p>接受这两个选项穷尽原因的前提，排除能力问题就能推出态度问题。真正需要追问的是，谁证明原因已经列全？</p><b>提出资源不足的可能性，与断言本次确因资源不足，举证责任不同。</b></article>
+<article><time>04　检查否定对象</time><h3>“没汇报，所以资源够用”</h3><p>设 A 表示资源不足，B 表示已汇报，O(B) 表示有义务汇报。若 A → O(B)，要用否定后件式推出 ¬A，需要 ¬O(B)。</p><b>实际没有汇报 ¬B，也可能是有义务却没履行。</b></article>
+</div>
+<details><summary>今天的术语卡 · 有效性、可靠性与逻辑后承</summary><p>有效性检查所有前提都真时，结论能否为假。找到一个前提全真而结论为假的例子，就能推翻有效性。可靠性还要求前提确实为真。前提有待核实时，应保留判断。</p><p><code>Γ ⊨ R</code> 表示凡是满足前提集 Γ 的赋值都使 R 为真。当 Γ 中包含 P → Q、Q → R 和 P 时，才能依靠这条链推出 R。单凭 P，无法保证一个独立变项 R 为真。</p></details></section>
+<section id="next" class="pair"><div><div class="label">03　1 月 3 日 · 调整后的起点</div><h2>先做短题，再写证明</h2>
+<h3>第一轮　15 分钟</h3><p>先做苹果、水果与食物题，再换到没有提示的新场景。正向推一次，逆否推一次，给错误的逆推找一个反例。</p>
+<h3 style="margin-top:18px">第二轮　按掌握情况推进</h3><p>独立写一份两步证明，逐行注明依据。接着复测必要条件和等价证明，再学谓词与量词。复杂化简和未完成的非形式逻辑专题顺延至一月上旬。</p></div>
+<div class="quiz"><div class="label">一分钟自测 · 换个场景</div><h3>没有入库，能推回哪一步？</h3><p>仓库规定，验收通过就会登记，登记就会入库。已知这批货没有入库。假设两条规则都成立。</p>
+<div id="answers"><button>未登记，验收未知</button><button>未登记，也未通过验收</button><button>两者都无法确定</button></div>
+<output id="feedback" aria-live="polite">选出一定成立的结论，查看推导依据。</output>
+<details><summary>再想一步：已入库，能推回验收通过吗？</summary><p>不能。验收未通过、未登记、已入库这组赋值并未违反题中两条规则。要排除它，需要另加限制。</p></details></div></section>
+</main>
+<footer><span>基于当日学习对话与实际作答整理 · 北京时间</span><a href="2027-01-01-学习复盘.html">前一天复盘</a><a href="2027年度学习计划.html">年度计划</a><a href="#top">回到顶部 ↑</a></footer>
+<script>
+const notes=['苹果一定是水果，水果一定是食物，所以苹果一定是食物。','水果一定是食物。它可能是苹果，也可能是梨。','米饭和苹果都是食物。只知道是食物，无法断定它是不是水果或苹果。','梨和石头都不是苹果。水果和食物这两列都无法确定。','不是水果就不可能是苹果，但米饭是食物，石头不是食物。','不是食物，就不是水果；不是水果，就不是苹果。连续使用两次否定后件式。'];
+function group(selector,fn){const buttons=[...document.querySelectorAll(selector)];buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(i)})}
+group('.switch button',i=>{
+const rows=[[1,1,1],[0,1,1],[0,0,1],[0,0,0]].filter(row=>row[i%3]===Number(i<3));
+document.querySelectorAll('td').forEach((cell,k)=>{cell.textContent=rows.every(r=>r[k])?'是':rows.every(r=>!r[k])?'否':'未知';cell.classList.toggle('hold',k===i%3)});
+document.querySelector('#why').textContent=notes[i]});
+document.querySelector('.switch button').click();
+group('#answers button',i=>document.querySelector('#feedback').textContent=['还可以再推一步。如果通过验收，就会登记。已经知道未登记，验收通过还可能成立吗？','正确。未入库推出未登记，未登记再推出未通过验收。两步都是否定后件式。','先看第二条规则。登记一定入库，因此没入库就能排除已登记。'][i]);
+</script></html>
